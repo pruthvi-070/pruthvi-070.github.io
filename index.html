@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b2b">
+  <meta name="description" content="Portfolio of Pruthviraj Gadugale — MSc Computer Applications student and aspiring Data Analyst skilled in Python, SQL, Excel and Power BI.">
+  <meta property="og:title" content="Pruthviraj Gadugale | Data Analyst Portfolio">
+  <meta property="og:description" content="Turning data into clear insights through Python, SQL, Excel and Power BI.">
+  <meta property="og:type" content="website">
+  <title>Pruthviraj Gadugale | Data Analyst Portfolio</title>
+  <style>
+    :root {
+      --ink: #172638;
+      --muted: #617184;
+      --paper: #f5f7f8;
+      --surface: #ffffff;
+      --navy: #101b2b;
+      --navy-2: #17263a;
+      --line: #e2e8ed;
+      --teal: #20b6a5;
+      --teal-dark: #087f78;
+      --pale: #e9f7f5;
+      --gold: #e8b45b;
+      --shadow: 0 18px 55px rgba(21, 39, 59, .08);
+      --radius: 22px;
+      --max: 1120px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .wrap { width: min(var(--max), calc(100% - 44px)); margin: 0 auto; }
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(16, 27, 43, .96); backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; min-height: 76px; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 11px; color: #fff; font-weight: 750; letter-spacing: -.03em; }
+    .brand-mark { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; background: var(--teal); color: #09252b; font-size: 14px; font-weight: 900; }
+    .nav-links { display: flex; align-items: center; gap: 27px; color: #c4cfda; font-size: 13px; font-weight: 650; }
+    .nav-links a { transition: color .2s ease; }
+    .nav-links a:hover { color: #fff; }
+    .nav-cta { color: #071e25 !important; background: var(--teal); padding: 10px 16px; border-radius: 999px; }
+    .menu-toggle { display: none; border: 1px solid rgba(255,255,255,.2); background: transparent; color: #fff; border-radius: 10px; padding: 8px 11px; cursor: pointer; }
+
+    .hero { position: relative; overflow: hidden; background: var(--navy); color: #fff; padding: 88px 0 90px; }
+    .hero::before, .hero::after { content: ""; position: absolute; border-radius: 50%; pointer-events: none; }
+    .hero::before { width: 530px; height: 530px; right: -140px; top: -270px; border: 1px solid rgba(32,182,165,.22); box-shadow: 0 0 0 55px rgba(32,182,165,.035), 0 0 0 110px rgba(32,182,165,.025); }
+    .hero::after { width: 250px; height: 250px; left: -130px; bottom: -160px; background: rgba(32,182,165,.08); filter: blur(2px); }
+    .hero-grid { display: grid; grid-template-columns: 1.3fr .7fr; align-items: center; gap: 58px; position: relative; z-index: 1; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: #9ce6dc; text-transform: uppercase; letter-spacing: .16em; font-size: 11px; font-weight: 800; }
+    .eyebrow::before { content: ""; width: 24px; height: 2px; background: var(--teal); }
+    h1 { margin: 19px 0 17px; font-size: clamp(42px, 6.3vw, 70px); letter-spacing: -.065em; line-height: 1.04; max-width: 720px; }
+    h1 span { color: var(--teal); }
+    .hero-lead { max-width: 620px; color: #c0ccd8; font-size: 17px; line-height: 1.8; margin: 0; }
+    .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 13px; margin-top: 30px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; border-radius: 999px; padding: 13px 19px; font-size: 13px; font-weight: 800; border: 1px solid transparent; transition: transform .2s ease, background .2s ease, border-color .2s ease; cursor: pointer; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--teal); color: #08252b; }
+    .btn-outline { border-color: rgba(255,255,255,.24); color: #fff; background: rgba(255,255,255,.035); }
+    .hero-meta { display: flex; gap: 23px; flex-wrap: wrap; margin-top: 33px; color: #aab9c8; font-size: 12px; }
+    .hero-meta span { display: inline-flex; align-items: center; gap: 7px; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 0 4px rgba(32,182,165,.12); }
+    .profile-card { max-width: 330px; justify-self: end; width: 100%; border: 1px solid rgba(255,255,255,.14); border-radius: 28px; padding: 25px; background: linear-gradient(145deg, rgba(255,255,255,.09), rgba(255,255,255,.025)); box-shadow: 0 25px 75px rgba(0,0,0,.2); }
+    .avatar { width: 82px; height: 82px; display: grid; place-items: center; border-radius: 25px; background: linear-gradient(135deg, #20b6a5, #8ae0d5); color: #0c2b32; font-size: 25px; letter-spacing: -.06em; font-weight: 900; }
+    .profile-card h2 { font-size: 19px; margin: 18px 0 2px; letter-spacing: -.03em; }
+    .profile-card .role { color: #a6bac9; font-size: 12px; }
+    .profile-line { height: 1px; background: rgba(255,255,255,.12); margin: 20px 0; }
+    .profile-detail { display: flex; justify-content: space-between; gap: 15px; margin: 10px 0; font-size: 12px; }
+    .profile-detail span:first-child { color: #91a3b5; }
+    .profile-detail span:last-child { color: #e7edf2; font-weight: 650; text-align: right; }
+
+    section { padding: 83px 0; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 34px; }
+    .section-kicker { color: var(--teal-dark); text-transform: uppercase; letter-spacing: .16em; font-size: 10px; font-weight: 900; }
+    h2.section-title { font-size: clamp(29px, 4vw, 42px); line-height: 1.12; letter-spacing: -.055em; margin: 9px 0 0; color: var(--ink); }
+    .section-desc { max-width: 460px; color: var(--muted); font-size: 13px; margin: 0 0 2px; }
+    .about-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 25px; }
+    .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .about-copy { padding: 31px; }
+    .about-copy p { color: var(--muted); font-size: 14px; margin: 0 0 16px; }
+    .about-copy p:last-child { margin-bottom: 0; }
+    .fact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .fact { padding: 20px; min-height: 120px; }
+    .fact strong { display: block; font-size: 15px; letter-spacing: -.03em; margin: 8px 0 2px; }
+    .fact small { color: var(--muted); font-size: 11px; }
+    .fact-icon { color: var(--teal-dark); font-size: 18px; }
+
+    .skills-section { background: #edf2f4; }
+    .skills-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; }
+    .skill-card { padding: 23px; background: #fff; border: 1px solid #e1e8ec; border-radius: 18px; }
+    .skill-card h3 { margin: 0 0 13px; font-size: 14px; letter-spacing: -.02em; }
+    .skill-card p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.8; }
+    .skill-label { display: inline-block; margin-bottom: 15px; color: var(--teal-dark); background: var(--pale); border-radius: 8px; padding: 5px 8px; font-size: 9px; text-transform: uppercase; letter-spacing: .1em; font-weight: 900; }
+
+    .project-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 19px; }
+    .project-card { overflow: hidden; }
+    .project-visual { min-height: 190px; padding: 24px; background: var(--navy-2); color: #fff; position: relative; overflow: hidden; }
+    .project-visual.teal { background: #dff4f1; color: #123c42; }
+    .project-visual.gold { background: #f5eddf; color: #4b3920; }
+    .project-visual.blue { background: #e6edf8; color: #203751; }
+    .visual-top { display: flex; justify-content: space-between; align-items: center; gap: 15px; position: relative; z-index: 1; }
+    .visual-tag { padding: 5px 9px; border-radius: 999px; border: 1px solid currentColor; opacity: .72; font-size: 9px; text-transform: uppercase; letter-spacing: .1em; font-weight: 850; }
+    .visual-glyph { font-size: 27px; opacity: .9; }
+    .mock-dashboard { position: absolute; left: 24px; right: 24px; bottom: -3px; height: 102px; border-radius: 12px 12px 0 0; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.19); padding: 12px; display: flex; align-items: end; gap: 9px; }
+    .mock-dashboard i { display: block; flex: 1; border-radius: 5px 5px 0 0; background: var(--teal); opacity: .9; }
+    .mock-dashboard i:nth-child(1) { height: 38%; }.mock-dashboard i:nth-child(2) { height: 68%; }.mock-dashboard i:nth-child(3) { height: 52%; }.mock-dashboard i:nth-child(4) { height: 86%; }.mock-dashboard i:nth-child(5) { height: 62%; }.mock-dashboard i:nth-child(6) { height: 96%; }
+    .project-visual.teal .mock-dashboard, .project-visual.gold .mock-dashboard, .project-visual.blue .mock-dashboard { background: rgba(255,255,255,.65); border-color: rgba(20,50,60,.12); }
+    .project-visual.gold .mock-dashboard i { background: #d5a34e; }
+    .project-visual.blue .mock-dashboard i { background: #668cb8; }
+    .code-window { position: absolute; left: 24px; right: 24px; bottom: 16px; display: flex; flex-direction: column; gap: 7px; }
+    .code-window i { height: 6px; width: 75%; border-radius: 5px; background: currentColor; opacity: .14; }
+    .code-window i:nth-child(2) { width: 55%; margin-left: 13px; }.code-window i:nth-child(3) { width: 88%; margin-left: 13px; }.code-window i:nth-child(4) { width: 43%; }
+    .project-body { padding: 24px; }
+    .project-meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--teal-dark); font-size: 10px; font-weight: 850; text-transform: uppercase; letter-spacing: .11em; }
+    .project-body h3 { margin: 9px 0 8px; font-size: 19px; letter-spacing: -.035em; }
+    .project-body p { color: var(--muted); font-size: 12px; margin: 0; }
+    .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 17px; }
+    .chip { background: #f0f4f6; color: #536579; padding: 5px 9px; font-size: 10px; font-weight: 750; border-radius: 7px; }
+    .project-note { padding: 15px 18px; border-radius: 14px; background: #f0f6f7; color: #536579; font-size: 11px; margin-top: 20px; }
+
+    .experience-section { background: var(--navy); color: #fff; }
+    .experience-section .section-title { color: #fff !important; }
+    .experience-section .section-desc { color: #aab9c8; }
+    .timeline { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .timeline-card { padding: 25px; border-radius: 18px; border: 1px solid rgba(255,255,255,.13); background: rgba(255,255,255,.045); }
+    .timeline-top { display: flex; align-items: start; justify-content: space-between; gap: 16px; }
+    .timeline-card h3 { margin: 0; font-size: 17px; letter-spacing: -.03em; }
+    .timeline-card .org { display: block; color: #91e0d7; font-size: 12px; margin-top: 5px; }
+    .timeline-date { color: #a6b6c5; white-space: nowrap; font-size: 10px; }
+    .timeline-card ul { margin: 19px 0 0; padding-left: 17px; color: #bfccd7; font-size: 12px; }
+    .timeline-card li { padding: 4px 0; }
+    .impact-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; margin-top: 20px; overflow: hidden; border-radius: 16px; background: rgba(255,255,255,.13); border: 1px solid rgba(255,255,255,.13); }
+    .impact { background: #17263a; padding: 18px; text-align: center; }
+    .impact strong { display: block; color: var(--teal); font-size: 25px; letter-spacing: -.05em; }
+    .impact span { display: block; color: #b3c0cd; font-size: 10px; }
+
+    .education-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .education-card { padding: 24px; display: flex; gap: 17px; align-items: start; }
+    .edu-icon { width: 44px; height: 44px; flex: 0 0 44px; display: grid; place-items: center; border-radius: 13px; background: var(--pale); color: var(--teal-dark); font-weight: 900; }
+    .education-card h3 { margin: 0 0 4px; font-size: 15px; }
+    .education-card p { margin: 0; color: var(--muted); font-size: 12px; }
+    .education-card small { display: block; color: var(--teal-dark); font-size: 10px; font-weight: 800; margin-top: 8px; }
+
+    .contact-section { background: #edf2f4; }
+    .contact-panel { padding: 38px; background: var(--navy); border-radius: 26px; color: #fff; display: grid; grid-template-columns: 1.1fr .9fr; gap: 35px; align-items: center; }
+    .contact-panel h2 { margin: 8px 0 12px; font-size: clamp(28px, 4vw, 40px); letter-spacing: -.055em; line-height: 1.12; }
+    .contact-panel p { margin: 0; color: #b5c2cf; font-size: 13px; max-width: 510px; }
+    .contact-links { display: grid; gap: 10px; }
+    .contact-link { display: flex; align-items: center; justify-content: space-between; gap: 15px; padding: 13px 15px; border: 1px solid rgba(255,255,255,.14); border-radius: 12px; color: #e5edf3; font-size: 12px; }
+    .contact-link span:first-child { color: #8fa4b7; }
+    .contact-link:hover { border-color: var(--teal); }
+    .email-placeholder { color: #f1c77f; }
+    footer { background: var(--navy); color: #8799aa; padding: 22px 0; font-size: 10px; }
+    .footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+    .back-top { color: #b8c6d1; }
+    .fineprint { color: #788b9e; font-size: 10px; margin-top: 20px; }
+
+    @media (max-width: 850px) {
+      .hero-grid { grid-template-columns: 1fr .72fr; gap: 25px; }
+      .profile-card { padding: 19px; }
+      .skills-grid { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { gap: 16px; }
+    }
+    @media (max-width: 650px) {
+      .wrap { width: min(var(--max), calc(100% - 32px)); }
+      .nav { min-height: 66px; }
+      .menu-toggle { display: inline-flex; }
+      .nav-links { display: none; position: absolute; top: 65px; left: 0; right: 0; padding: 18px 22px 22px; background: var(--navy); border-top: 1px solid rgba(255,255,255,.08); flex-direction: column; align-items: stretch; gap: 16px; }
+      .nav-links.open { display: flex; }
+      .nav-cta { text-align: center; }
+      .hero { padding: 68px 0 65px; }
+      .hero-grid { grid-template-columns: 1fr; }
+      .profile-card { justify-self: start; max-width: 100%; display: grid; grid-template-columns: 74px 1fr; column-gap: 15px; align-items: center; }
+      .avatar { width: 68px; height: 68px; border-radius: 20px; grid-row: span 2; }
+      .profile-card h2 { margin: 0; }
+      .profile-card .role { align-self: start; }
+      .profile-line, .profile-detail { display: none; }
+      section { padding: 63px 0; }
+      .section-head { display: block; }
+      .section-desc { margin-top: 14px; }
+      .about-grid, .project-grid, .timeline, .education-grid, .contact-panel { grid-template-columns: 1fr; }
+      .about-copy { padding: 24px; }
+      .contact-panel { padding: 27px; }
+      .impact-strip { grid-template-columns: 1fr; }
+      .impact { padding: 13px; }
+      .timeline-top { display: block; }
+      .timeline-date { display: block; margin-top: 7px; }
+    }
+    @media (max-width: 390px) {
+      .skills-grid, .fact-grid { grid-template-columns: 1fr; }
+      h1 { font-size: 42px; }
+      .hero-actions .btn { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="#home" aria-label="Pruthviraj Gadugale home">
+        <span class="brand-mark">PG</span><span>Pruthviraj Gadugale</span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#education">Education</a><a class="nav-cta" href="#contact">Let's connect ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">Data Analyst Portfolio</div>
+          <h1>Hi, I'm<br><span>Pruthviraj</span> Gadugale.</h1>
+          <p class="hero-lead">I turn raw data into clear insights and useful dashboards. I'm an MSc Computer Applications student building practical skills in data analysis, reporting and business intelligence.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects">Explore my work <span aria-hidden="true">↘</span></a>
+            <a class="btn btn-outline" href="assets/Pruthviraj-Gadugale-Resume.pdf" target="_blank" rel="noopener">View resume <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="hero-meta">
+            <span><i class="dot"></i> Open to Data Analyst opportunities</span>
+            <span>⌖ Pune, Maharashtra, India</span>
+          </div>
+        </div>
+        <aside class="profile-card" aria-label="Profile summary">
+          <div class="avatar">PG</div>
+          <div>
+            <h2>Pruthviraj Gadugale</h2>
+            <div class="role">Aspiring Data Analyst · MSc Computer Applications</div>
+          </div>
+          <div class="profile-line"></div>
+          <div class="profile-detail"><span>Core tools</span><span>Python · SQL · Excel · Power BI</span></div>
+          <div class="profile-detail"><span>Education</span><span>MSc Computer Applications</span></div>
+          <div class="profile-detail"><span>Based in</span><span>Pune, India</span></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="section-kicker">A little about me</div><h2 class="section-title">Curious about data.<br>Focused on useful outcomes.</h2></div>
+          <p class="section-desc">A combination of computer science fundamentals, hands-on project work and a growing interest in analytics.</p>
+        </div>
+        <div class="about-grid">
+          <div class="panel about-copy">
+            <p>I'm Pruthviraj Gadugale, pursuing an MSc in Computer Applications at MIT Arts, Commerce and Science College, Alandi, Pune. I completed my BSc in Computer Science from SGM College, Karad.</p>
+            <p>During my Data Analyst internship at SpaceECE India Foundation, I worked with program data, cleaned and structured information, created relationships between tables and developed Power BI dashboards using DAX. The work strengthened my interest in using data to understand program progress and communicate insights clearly.</p>
+            <p>I'm building my capabilities across Python, SQL, Excel and Power BI, and I'm interested in entry-level opportunities where I can contribute to reporting, analysis and data-driven decisions.</p>
+          </div>
+          <div class="fact-grid">
+            <div class="panel fact"><div class="fact-icon">◫</div><strong>Data analysis</strong><small>Cleaning, organizing and exploring datasets</small></div>
+            <div class="panel fact"><div class="fact-icon">▥</div><strong>Data visualization</strong><small>Power BI dashboards and reporting</small></div>
+            <div class="panel fact"><div class="fact-icon">⌘</div><strong>Problem solving</strong><small>Python programming and analytical thinking</small></div>
+            <div class="panel fact"><div class="fact-icon">↗</div><strong>Continuous learning</strong><small>Developing practical analytics skills</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="skills-section" id="skills">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="section-kicker">Technical toolkit</div><h2 class="section-title">Skills I work with.</h2></div>
+          <p class="section-desc">My current toolkit for preparing data, exploring patterns and presenting information in a clear way.</p>
+        </div>
+        <div class="skills-grid">
+          <article class="skill-card"><span class="skill-label">Programming</span><h3>Python</h3><p>Core Python, data handling, Pandas fundamentals and scripting.</p></article>
+          <article class="skill-card"><span class="skill-label">Database</span><h3>SQL</h3><p>Queries, filtering, joins, grouping, aggregation and data retrieval.</p></article>
+          <article class="skill-card"><span class="skill-label">Analysis</span><h3>Microsoft Excel</h3><p>Data cleaning, formulas, lookups, Pivot Tables and reporting.</p></article>
+          <article class="skill-card"><span class="skill-label">Visualization</span><h3>Power BI</h3><p>Data modeling, relationships, DAX measures and interactive dashboards.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="section-kicker">Selected work</div><h2 class="section-title">Projects & practical work.</h2></div>
+          <p class="section-desc">A selection of work from internship and training experience. Project descriptions focus on what was actually built and practiced.</p>
+        </div>
+        <div class="project-grid">
+          <article class="panel project-card">
+            <div class="project-visual">
+              <div class="visual-top"><span class="visual-tag">Power BI · Internship</span><span class="visual-glyph">▥</span></div>
+              <div class="mock-dashboard" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta"><span>01 / Business intelligence</span><span>SpaceECE</span></div>
+              <h3>Program Monitoring & Field Insights Dashboard</h3>
+              <p>Worked with program-monitoring data to support clear reporting. Cleaned and organized data, created table relationships, developed DAX measures and built Power BI views. The project narrative focused on parent observations, awareness and the theory of change.</p>
+              <div class="chips"><span class="chip">Power BI</span><span class="chip">DAX</span><span class="chip">Data Cleaning</span><span class="chip">Data Modeling</span></div>
+            </div>
+          </article>
+          <article class="panel project-card">
+            <div class="project-visual teal">
+              <div class="visual-top"><span class="visual-tag">Python · Internship</span><span class="visual-glyph">⌘</span></div>
+              <div class="code-window" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta"><span>02 / Python application</span><span>Zoblik</span></div>
+              <h3>Task Manager Application</h3>
+              <p>Built as part of Python internship work. The application provides a simple way to organize tasks and manage a personal task list, applying core programming concepts.</p>
+              <div class="chips"><span class="chip">Python</span><span class="chip">Application Logic</span><span class="chip">Problem Solving</span></div>
+            </div>
+          </article>
+          <article class="panel project-card">
+            <div class="project-visual gold">
+              <div class="visual-top"><span class="visual-tag">Python · Internship</span><span class="visual-glyph">₹</span></div>
+              <div class="mock-dashboard" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta"><span>03 / Python application</span><span>Zoblik</span></div>
+              <h3>Expense Manager Application</h3>
+              <p>Developed as part of Python internship work to record and organize expense information, reinforcing Python programming and application-building fundamentals.</p>
+              <div class="chips"><span class="chip">Python</span><span class="chip">Data Handling</span><span class="chip">Application Logic</span></div>
+            </div>
+          </article>
+          <article class="panel project-card">
+            <div class="project-visual blue">
+              <div class="visual-top"><span class="visual-tag">AI · Project work</span><span class="visual-glyph">◉</span></div>
+              <div class="code-window" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta"><span>04 / AI application</span><span>Syntaxhub</span></div>
+              <h3>Voice-enabled AI Assistant</h3>
+              <p>Built a voice-enabled assistant as part of AI project work, exploring speech recognition, text-to-speech and audio-processing libraries.</p>
+              <div class="chips"><span class="chip">Python</span><span class="chip">SpeechRecognition</span><span class="chip">gTTS</span><span class="chip">Audio Processing</span></div>
+            </div>
+          </article>
+        </div>
+        <div class="project-note"><strong>Project links:</strong> Add public GitHub repository links and safe dashboard screenshots to each project when you have them. Do not publish confidential internship datasets or internal organization information.</div>
+      </div>
+    </section>
+
+    <section class="experience-section" id="experience">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="section-kicker">Experience & training</div><h2 class="section-title">Learning by building.</h2></div>
+          <p class="section-desc">Hands-on exposure through internship and project-based training.</p>
+        </div>
+        <div class="timeline">
+          <article class="timeline-card">
+            <div class="timeline-top"><div><h3>Data Analyst Intern</h3><span class="org">SpaceECE India Foundation</span></div><span class="timeline-date">Internship</span></div>
+            <ul>
+              <li>Cleaned and prepared program and field-level data for analysis.</li>
+              <li>Created data relationships and developed DAX measures in Power BI.</li>
+              <li>Built dashboards and reporting views to support program monitoring.</li>
+              <li>Worked with themes including parent observations, awareness and theory of change.</li>
+            </ul>
+          </article>
+          <article class="timeline-card">
+            <div class="timeline-top"><div><h3>Python Intern</h3><span class="org">Zoblik International</span></div><span class="timeline-date">Jan – Apr 2026</span></div>
+            <ul>
+              <li>Practiced Python programming through hands-on tasks.</li>
+              <li>Developed a Task Manager application.</li>
+              <li>Developed an Expense Manager application.</li>
+              <li>Strengthened application logic and practical problem-solving skills.</li>
+            </ul>
+          </article>
+        </div>
+        <div class="impact-strip" aria-label="Internship data context">
+          <div class="impact"><strong>8,492</strong><span>Records represented in mapping work</span></div>
+          <div class="impact"><strong>35</strong><span>Districts represented</span></div>
+          <div class="impact"><strong>5,988</strong><span>Unique workers represented</span></div>
+        </div>
+        <p class="fineprint">These figures describe the dataset and mapping work discussed during the internship; they are not personal performance or outcome claims.</p>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="section-kicker">Education</div><h2 class="section-title">Academic foundation.</h2></div>
+          <p class="section-desc">Computer science education supporting my interest in data, software and technology.</p>
+        </div>
+        <div class="education-grid">
+          <article class="panel education-card"><div class="edu-icon">MSc</div><div><h3>MSc Computer Applications</h3><p>MIT Arts, Commerce and Science College, Alandi, Pune</p><small>Currently pursuing</small></div></article>
+          <article class="panel education-card"><div class="edu-icon">BSc</div><div><h3>BSc Computer Science</h3><p>SGM College, Karad</p><small>Completed · 7 CGPA</small></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <div class="wrap">
+        <div class="contact-panel">
+          <div>
+            <div class="eyebrow">Get in touch</div>
+            <h2>Let's turn data<br>into direction.</h2>
+            <p>I'm interested in entry-level Data Analyst, MIS Analyst and Reporting Analyst opportunities, especially in Pune. Feel free to connect regarding opportunities, collaboration or project discussions.</p>
+            <div class="hero-actions"><a class="btn btn-primary" href="https://www.linkedin.com/in/pruthviraj-gadugale/" target="_blank" rel="noopener">Connect on LinkedIn ↗</a></div>
+          </div>
+          <div class="contact-links">
+            <a class="contact-link" href="https://www.linkedin.com/in/pruthviraj-gadugale/" target="_blank" rel="noopener"><span>LinkedIn</span><strong>View profile ↗</strong></a>
+            <a class="contact-link" href="mailto:pruthvirajgadugale@gmail.com"><span>Email</span><strong>pruthvirajgadugale@gmail.com ↗</strong></a>
+            <a class="contact-link" href="https://github.com/pruthvi-070" target="_blank" rel="noopener"><span>GitHub</span><strong>github.com/pruthvi-070 ↗</strong></a>
+            <div class="contact-link"><span>Location</span><strong>Pune, Maharashtra</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner"><span>© <span id="year"></span> Pruthviraj Gadugale. Built for GitHub Pages.</span><a class="back-top" href="#home">Back to top ↑</a></div>
+  </footer>
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.textContent = isOpen ? '✕' : '☰';
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.textContent = '☰';
+    }));
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
